@@ -24,7 +24,7 @@
 
 I'm an **AI engineer who ships the whole product**: the agents and evals underneath, the API in the middle, and the interface people actually use.
 
-My deepest work is in **agentic systems** (LangGraph, MCP, human approval gates), **evaluation** (RAGAS, cross-family LLM judges), and **fine-tuning** (QLoRA SFT + DPO, AWQ serving on vLLM). But I build the rest too: **Next.js** dashboards, **FastAPI** backends, Celery and Redis workers, and deploys on AWS and Vercel. Remedi has a public demo you can click through without an account.
+My deepest work is in **agentic systems** (LangGraph, MCP, human approval gates), **evaluation** (RAGAS, cross-family LLM judges), and **fine-tuning** (QLoRA SFT + DPO, AWQ serving on vLLM). But I build the rest too: **Next.js** dashboards, **FastAPI** backends, Celery and Redis workers, and deploys on AWS and Vercel. Remedi ships a recorded demo you can click through without an account.
 
 Before my MS, I spent two years as a **Data Quality Engineer at Wipro**, testing SQL Server to Snowflake migrations that fed downstream ML and BI pipelines. That's where I learned that systems should fail loudly, not silently. I finished my **M.S. in Data Science at the University at Buffalo** in Jan 2026.
 
@@ -95,11 +95,12 @@ A full-stack agentic security platform: 8 parallel specialist sub-agents scan an
 - Architected 8-parallel-agent orchestration using **LangGraph** across IAM, S3, EC2, VPC, RDS, Lambda, CloudTrail, and Security Groups with a mandatory human approval gate before any remediation fires, each check mapped to one of **8 CIS AWS Foundations Benchmark controls**, live compliance score updates post-remediation
 - Reduced per-scan LLM cost to **$0.02** (~80% savings) by passing the auditor's final summary to the report generator instead of the full tool-call history; measured in **LangSmith**, which also gives per-agent observability and hallucination debugging
 - Engineered async **MCP** bridge letting synchronous **LangGraph** nodes call async AWS tools without blocking; migrated scan execution to **Celery** + **Redis** with pub/sub streaming live output and a `blpop` approval gate (30-min auto-abort); credentials **Fernet**-encrypted at rest with a 30-min inactivity purge
-- Provisioned **Terraform** IaC test environment with 8 deliberately vulnerable AWS resources; **28-test** pytest suite with **moto** mocking, no external services required; audited and fixed 4 security defects in the platform itself, including an IAM self-escalation path
+- Provisioned **Terraform** IaC test environment with 8 deliberately vulnerable AWS resources; **58-test** pytest suite with **moto** mocking, no external services required; audited and fixed 4 security defects in the platform itself, including an IAM self-escalation path
 
 > *Not a chatbot. A working autonomous agent operating on real infrastructure with safety controls.*
 
 [![Repo](https://img.shields.io/badge/GitHub-View_Repo-181717?style=flat-square&logo=github)](https://github.com/glenlouis8/remedi)
+[![Demo](https://img.shields.io/badge/Live-No_Signup_Demo-2ea44f?style=flat-square&logo=vercel&logoColor=white)](https://remedi-kohl-seven.vercel.app/demo)
 
 </details>
 
@@ -119,6 +120,7 @@ Agentic compliance engine auditing organizational policies against 4 cybersecuri
 > *Compliance automation with measurable, auditable accuracy across 4 frameworks simultaneously.*
 
 [![Repo](https://img.shields.io/badge/GitHub-View_Repo-181717?style=flat-square&logo=github)](https://github.com/glenlouis8/audit-ai)
+[![Demo](https://img.shields.io/badge/Live-Demo-2ea44f?style=flat-square&logo=vercel&logoColor=white)](https://audit-ai-neon.vercel.app)
 
 </details>
 
@@ -131,13 +133,14 @@ Agentic compliance engine auditing organizational policies against 4 cybersecuri
 
 24-hour-ahead electricity demand forecasting for CAL, TEX, PJM and MISO with a from-scratch PyTorch Transformer and a fully serverless MLOps pipeline.
 
-- Built a from-scratch **PyTorch** Temporal Transformer (no Trainer abstractions) that ingests 168 real hours, emits all 24 forecast hours in one shot to avoid recursive error compounding; beat the naive baseline by **24 to 40%** across all four grid regions, **1,050 MW MAE** (3.24% MAPE) on California
+- Built from-scratch **PyTorch** Transformer and LSTM networks (no Trainer abstractions) that ingest 168 real hours and emit all 24 forecast hours in one shot to avoid recursive error compounding; champion model beats the best naive baseline by **16% (TEX) to 37% (MISO)** across all four grid regions, **1,236 MW MAE** (3.8%) on California
 - Ran a three-way ablation (naive, from-scratch LSTM, Transformer) on an untouched 15% test set per region; the LSTM loses to naive everywhere, isolating architecture as the source of the win
 - Fully serverless pipeline on **GitHub Actions** (hourly forecast, weekly retrain) pulling live **EIA API** demand, **Pandera** data contracts, **MLflow** champion/challenger gated at >1%, **Evidently** K-S drift triggering retrains, ~**$0 backend cost**
 
 > *Full MLOps discipline on a GitHub Actions budget: no always-on servers, no manual retraining.*
 
 [![Repo](https://img.shields.io/badge/GitHub-View_Repo-181717?style=flat-square&logo=github)](https://github.com/glenlouis8/voltcast)
+[![Demo](https://img.shields.io/badge/Live-Dashboard-2ea44f?style=flat-square&logo=vercel&logoColor=white)](https://voltcast-gules.vercel.app)
 
 </details>
 
@@ -181,6 +184,26 @@ Two-stage QLoRA post-training pipeline on Qwen2.5-7B over FinQA SEC filings: SFT
 
 ---
 
+<details open>
+<summary><h3>📞 NightShift: After-Hours Voice Dispatcher</h3></summary>
+
+**`Pipecat` `Google Gemini` `SQLite` `Python`**
+
+After-hours voice dispatcher for plumbing and heating shops, with its safety rules enforced in code, not left to the model's judgment, and checked by a 40-scenario eval harness.
+
+- Classifies calls into **Safety** (gas smell, CO alarm — refuses to book even if the caller insists, logs the call), **Emergency** (burst pipe, flooding — reads back address and number, pages on-call only after caller confirms), and **Routine** (quotes, scheduling)
+- Built a **40-scenario eval harness** (80 simulated calls) that found **6 agent bugs** before shipping; fixes raised the pass rate from **76/80 to 80/80**
+- Paging, transfers, and the calendar are simulated with SQLite for the eval environment — no real SMS is sent
+
+> *The safety rules aren't a prompt instruction, they're enforced in code the model can't talk its way around.*
+
+[![Repo](https://img.shields.io/badge/GitHub-View_Repo-181717?style=flat-square&logo=github)](https://github.com/glenlouis8/nightshift)
+[![Demo](https://img.shields.io/badge/Loom-Watch_Demo-625DF5?style=flat-square&logo=loom&logoColor=white)](https://www.loom.com/share/d2496d6b51da48a6af041dfabdd83847)
+
+</details>
+
+---
+
 ## 🌐 Open Source
 
 - **[pythonnative/pythonnative](https://github.com/pythonnative/pythonnative)**: 4 merged PRs to the cross-platform Python-to-native runtime: re-exported a broken public `get_platform()` API (#48), concise `Response.__repr__` to stop dumping full HTTP bodies (#49), coverage for desktop platform detection (#68), `--help` text for positional platform args (#81)
@@ -190,8 +213,8 @@ Two-stage QLoRA post-training pipeline on Qwen2.5-7B over FinQA SEC filings: SFT
 
 ## 💼 Experience
 
-**🤖 AI Engineer** · The Josh James Team, Keller Williams · Buffalo, NY *(Apr 2026 to Present)*
-- Built a **Gemini** multimodal OCR pipeline (**FastAPI** on Render) parsing property PDFs into Google Sheets, eliminating manual real-estate contract data entry for the KW transaction coordinator team
+**🤖 AI Engineer** · The Josh James Team, Keller Williams · Buffalo, NY *(Apr 2026, part-time)*
+- Built a pipeline that sends real-estate contract PDFs through the **Gemini API** and extracts key fields into an Excel sheet
 
 **🔬 Volunteer Research Assistant** · University at Buffalo, Visual Computing Lab · Buffalo, NY *(Mar 2026 to Present)*
 - Built the node-level analysis layer for NYPA's **Virtual Power Plant** siting study: collapsed **85** Long Island generators into **32** transmission nodes, resampled 5-min RTM to hourly, producing the DAM + RTM node-hourly panel (2023 to Jun 2026) every downstream analysis reads
