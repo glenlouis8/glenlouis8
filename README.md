@@ -213,7 +213,7 @@ After-hours voice dispatcher for plumbing and heating shops, with its safety rul
 
 ## 💼 Experience
 
-**🤖 AI Engineer** · The Josh James Team, Keller Williams · Buffalo, NY *(Apr 2026, part-time)*
+**🤖 AI Engineer** · The Josh James Team, Keller Williams · Buffalo, NY *(Apr 2026 to Jun 2026, part-time)*
 - Built a pipeline that sends real-estate contract PDFs through the **Gemini API** and extracts key fields into an Excel sheet
 
 **🔬 Volunteer Research Assistant** · University at Buffalo, Visual Computing Lab · Buffalo, NY *(Mar 2026 to Present)*
